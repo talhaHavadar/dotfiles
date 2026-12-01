@@ -158,6 +158,11 @@ in
             ProxyJump dev-amd64.lan
             StreamLocalBindUnlink yes
             RemoteForward /run/user/1000/gnupg/S.gpg-agent ${gpgAgentPrefix}/S.gpg-agent
+
+          Host git.home.taru.rocks
+            Port 2222
+            User git
+            ProxyCommand cloudflared access ssh --hostname git-ssh.home.taru.rocks
         '';
       };
     }
