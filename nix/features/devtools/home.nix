@@ -33,6 +33,7 @@ in
       ]
       ++ lib.optionals (!isDarwin) [
         rpi-imager
+        kicad
       ]
       ++ lib.optionals (devtools_config.ai.enable) [
         claude-code
