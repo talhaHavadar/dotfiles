@@ -4,7 +4,7 @@
 # Usage:
 #   make help         Show all available targets
 #   make check        Verify what's installed
-#   make nvim         Build neovim from source
+#   make nvim-export  Create an offline nvim bundle
 #   make river        Install river compositor (Ubuntu only)
 #
 # Targets are designed to be idempotent - safe to run multiple times.
@@ -55,7 +55,7 @@ help:
 	@echo "Home-Manager: $(if $(HAS_HOME_MANAGER),installed,not installed)"
 	@echo ""
 	@echo "Features (auto-detect platform):"
-	@echo "  make nvim         Build neovim from source"
+	@echo "  make nvim-export  Offline nvim bundle (binary, config, plugins)"
 	@echo "  make river        River compositor + kwm (Ubuntu only)"
 	@echo "  make packaging    Packaging shims (run tools via contained)"
 	@echo "  make contained    Install the contained wrapper (~/.local/bin/contained)"
@@ -85,24 +85,12 @@ clean:
 	@echo "Clean complete"
 
 .PHONY: desktop
-desktop: nvim river zen-browser yubikey cli nix
+desktop: symlinks-nvim river zen-browser yubikey cli nix
 	@echo "Desktop setup complete"
 
-.PHONY: nvim
-nvim: nvim-deps symlinks-nvim
-	$(MAKE) -C $(DOT_DIR)/nvim all
-
-.PHONY: nvim-deps
-nvim-deps:
-ifdef IS_UBUNTU
-	@echo "Installing nvim dependencies..."
-	sudo apt install -y wl-clipboard
-endif
-	@# Core build deps (cmake, ninja, etc.) handled by dot/nvim/Makefile
-
-.PHONY: nvim-install
-nvim-install:
-	$(MAKE) -C $(DOT_DIR)/nvim install
+.PHONY: nvim-export
+nvim-export:
+	$(MAKE) -C $(DOT_DIR)/nvim export
 
 .PHONY: river
 river: river-deps symlinks-river
