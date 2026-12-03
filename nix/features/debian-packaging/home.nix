@@ -54,7 +54,6 @@ in
         rebase.autoSquash = true;
         commit.gpgSign = "true";
         tag.gpgSign = true;
-        log.showSignature = true;
         includeIf."gitdir:~/workspace/".path = "~/workspace/.gitconfig";
         includeIf."gitdir:~/projects/".path = "~/projects/.gitconfig";
       };
