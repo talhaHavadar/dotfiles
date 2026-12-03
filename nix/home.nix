@@ -22,6 +22,7 @@ in
     ".local/bin/git-fixup".source = mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/dotfiles/dot/bin/git-fixup";
     ".local/bin/git-wapply".source = mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/dotfiles/dot/bin/git-wapply";
     ".local/bin/git-lp-clone".source = mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/dotfiles/dot/bin/git-lp-clone.sh";
+    ".local/bin/ghostty-stream".source = mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/dotfiles/dot/bin/ghostty-stream";
     ".config/starship.toml".source = mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/dotfiles/dot/starship.toml";
     ".complete_alias".source = mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/dotfiles/dot/complete_alias";
     ".tmux-completion".source = mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/dotfiles/dot/tmux-completion";

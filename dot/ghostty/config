@@ -28,3 +28,6 @@ macos-option-as-alt = left
 theme = Andromeda
 unfocused-split-opacity = 0.900000
 window-colorspace = display-p3
+
+# Stream mode (see stream.off)
+config-file = ?stream

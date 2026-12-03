@@ -1,0 +1,12 @@
+# Stream mode, toggled with `ghostty-stream on|off` (dot/bin/ghostty-stream).
+theme = 0xdec0ded
+font-size = 17
+# Opaque window: transparency/blur shows whatever is behind the terminal on stream
+background-opacity = 1
+background-blur = 0
+unfocused-split-opacity = 1
+window-padding-x = 12
+window-padding-y = 10
+mouse-hide-while-typing = true
+# Read by nvim to cloak secrets (nix/features/apps/neovim/cosmetics.nix)
+env = STREAM_MODE=1

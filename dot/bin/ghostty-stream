@@ -1,0 +1,13 @@
+#!/bin/sh
+# Toggle Ghostty stream mode by renaming dot/ghostty/stream{.off,}, which the
+# ghostty config loads via `config-file = ?stream`. Stream mode sets the
+# 0xdec0ded theme, a larger font, an opaque window and STREAM_MODE=1 (nvim uses
+# it to cloak more files). Reload ghostty config afterwards (super+shift+comma);
+# STREAM_MODE only reaches terminals opened after the reload.
+d="${XDG_CONFIG_HOME:-$HOME/.config}/ghostty"
+case "$1" in
+  on)  [ -f "$d/stream.off" ] && mv "$d/stream.off" "$d/stream"; echo "stream mode on" ;;
+  off) [ -f "$d/stream" ] && mv "$d/stream" "$d/stream.off"; echo "stream mode off" ;;
+  "")  [ -f "$d/stream" ] && echo on || echo off ;;
+  *)   echo "usage: ghostty-stream [on|off]" >&2; exit 2 ;;
+esac

@@ -32,6 +32,7 @@ vim.pack.add({
     "https://github.com/NeogitOrg/neogit",
     "https://github.com/sindrets/diffview.nvim",
     "https://github.com/godlygeek/tabular",
+    "https://github.com/laytan/cloak.nvim",
 })
 local function packadd(name)
     vim.cmd("packadd " .. name)
@@ -44,6 +45,7 @@ packadd("plenary.nvim")
 packadd("nvim-treesitter")
 packadd("mini.nvim")
 packadd("fzf-lua")
+packadd("cloak.nvim")
 packadd("nvim-tree.lua")
 -- LSP
 packadd("mason.nvim")
@@ -56,6 +58,7 @@ packadd("blink.cmp")
 require("settings.fzf")
 require("settings.cmp")
 require("settings.lsp")
+require("settings.cloak")
 
 -- ============================================================================
 -- PLUGIN CONFIGS

@@ -1,0 +1,23 @@
+# 0xdec0ded brand palette (matches the Twitch banner/avatar)
+background = #11171e
+foreground = #d5dee2
+cursor-color = #8fd18a
+cursor-text = #11171e
+selection-background = #2c3a46
+selection-foreground = #e6eef0
+palette = 0=#1b222b
+palette = 1=#e07a7a
+palette = 2=#8fd18a
+palette = 3=#e3c27a
+palette = 4=#6fa8dc
+palette = 5=#c79be0
+palette = 6=#4fb3ad
+palette = 7=#b7c2c6
+palette = 8=#4a5664
+palette = 9=#f08f8f
+palette = 10=#a8e0a3
+palette = 11=#f0d494
+palette = 12=#8bbbe8
+palette = 13=#d8b0ee
+palette = 14=#6fcfc8
+palette = 15=#e6eef0
