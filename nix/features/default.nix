@@ -12,6 +12,7 @@ in
 
   imports = [
     ./aerospace
+    ./ai
     ./apps
     ./bash-integration
     ./debian-packaging

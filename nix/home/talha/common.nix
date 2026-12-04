@@ -11,6 +11,7 @@
     host.features.devtools.build-tools.cpp.enable = true;
     host.features.aerospace.enable = false;
     host.features.bash-integration.enable = true;
+    host.features.ai.skills.enable = true;
 
     host.features.apps.ghostty.enable = true;
     host.features.apps.neovim.enable = true;
