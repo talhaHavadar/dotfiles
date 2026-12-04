@@ -36,6 +36,7 @@ in
         kicad
       ]
       ++ lib.optionals (devtools_config.ai.enable) [
+        codex
         claude-code
         github-copilot-cli
       ]
