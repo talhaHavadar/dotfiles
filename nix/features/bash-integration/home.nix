@@ -15,9 +15,14 @@ let
   isNixOS = pkgs.stdenv.hostPlatform.isLinux && builtins.pathExists /etc/NIXOS;
   isLinuxNonNixOS = pkgs.stdenv.hostPlatform.isLinux && !builtins.pathExists /etc/NIXOS;
   isLinux = pkgs.stdenv.hostPlatform.isLinux;
+  isBleshEnabled = bash-integration_config.blesh.enable;
 in
 {
   config = lib.mkIf bash-integration_config.enable {
+    home.file.".blerc" = lib.mkIf isBleshEnabled {
+      source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/.config/dotfiles/dot/blerc";
+    };
+
     home.sessionPath = [
       "${homeDirectory}/.local/bin"
     ];
@@ -38,7 +43,12 @@ in
           "--cmd cd"
         ];
       };
-      fzf.enable = true;
+      fzf = {
+        enable = true;
+        # ble.sh replaces readline, so fzf's `bind` based key bindings must go
+        # through ble.sh's fzf integration instead (loaded in initExtra below).
+        enableBashIntegration = !isBleshEnabled;
+      };
       bash = {
         enable = true;
         bashrcExtra = ''
@@ -84,9 +94,19 @@ in
         ''
         + lib.optionalString isPackagingEnabled ". ~/.packaging.bashrc";
 
-        initExtra =
-          ''''
-          + lib.optionalString (isDarwin) ''
+        initExtra = lib.mkMerge [
+          # Loaded before starship (order 1900) so its init detects ble.sh and
+          # hooks into it; attached last so it sees every binding defined above.
+          (lib.mkIf isBleshEnabled (lib.mkOrder 100 ''
+            source -- ${pkgs.blesh}/share/blesh/ble.sh --attach=none
+            _ble_contrib_fzf_base=${config.programs.fzf.package}/share/fzf
+            ble-import -d integration/fzf-completion
+            ble-import -d integration/fzf-key-bindings
+          ''))
+          (lib.mkIf isBleshEnabled (lib.mkOrder 3000 ''
+            [[ ! ''${BLE_VERSION-} ]] || ble-attach
+          ''))
+          (lib.optionalString (isDarwin) ''
             eval "$(/opt/homebrew/bin/brew shellenv)"
             export PATH="$HOME/.mint/bin:$(brew --prefix)/opt/python/libexec/bin:$PATH";
           ''
@@ -105,7 +125,8 @@ in
             complete -F _complete_alias t
             export GPG_TTY="$(tty)"
             source ~/.extra_bashrc 2>/dev/null || true
-          '';
+          '')
+        ];
 
         shellAliases = {
           gg = "git grep --no-index";
