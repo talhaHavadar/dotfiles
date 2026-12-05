@@ -92,6 +92,10 @@ in
       git = {
         enable = true;
         settings = {
+          user = {
+            name = "Talha Can Havadar";
+            email = "havadartalha@gmail.com";
+          };
           core.excludesfile = "~/.gitignore_global";
           sparse.user.id = "talhaHavadar";
           rebase.autoSquash = true;
