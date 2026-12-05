@@ -13,7 +13,7 @@ sign-on-push = true
 [[--scope]]
 --when.repositories = ["~/workspace/"]
 [--scope.user]
-email = "talha.can.havadar@canonical.com"
+email = "tchavadar@badgerd.nl"
 
 # disable pagination for `jj status`, use `delta` for `jj diff` and `jj show`
 [[--scope]]

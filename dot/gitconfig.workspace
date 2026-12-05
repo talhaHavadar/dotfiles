@@ -1,7 +1,7 @@
 [commit]
 	gpgSign = true
 [user]
-	email = talha.can.havadar@canonical.com
+	email = tchavadar@badgerd.nl
 	name = Talha Can Havadar
 [url "git+ssh://tchavadar@git.launchpad.net/"]
 	insteadof = lp:

@@ -11,7 +11,7 @@ fi
 
 export DEBFULLNAME="Talha Can Havadar"
 export DEBEMAIL="havadartalha@gmail.com"
-export UBUMAIL="Talha Can Havadar <talha.can.havadar@canonical.com>"
+export UBUMAIL="Talha Can Havadar <havadartalha@gmail.com>"
 
 sbuild-cross() {
     series=$1

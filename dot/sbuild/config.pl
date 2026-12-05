@@ -1,6 +1,6 @@
 # Name to use as override in .changes files for the Maintainer: field
 # (mandatory, no default!).
-$maintainer_name='Talha Can Havadar <talha.can.havadar@canonical.com>';
+$maintainer_name='Talha Can Havadar <havadartalha@gmail.com>';
 
 # Default distribution to build.
 $distribution = "resolute";

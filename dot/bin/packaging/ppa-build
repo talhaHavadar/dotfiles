@@ -8,34 +8,34 @@ OPTS=$(getopt -o '' --long no-testing,no-clean,with-mp-to: -n 'ppa-build' -- "$@
 eval set -- "$OPTS"
 
 while true; do
-	case "$1" in
-	--no-testing)
-		TESTING=false
-		shift
-		;;
-	--no-clean)
-		NO_CLEAN="-nc"
-		shift
-		;;
-	--with-mp-to)
-		WITH_MP_TO="$2"
-		shift 2
-		;;
-	--)
-		shift
-		break
-		;;
-	*) break ;;
-	esac
+    case "$1" in
+    --no-testing)
+        TESTING=false
+        shift
+        ;;
+    --no-clean)
+        NO_CLEAN="-nc"
+        shift
+        ;;
+    --with-mp-to)
+        WITH_MP_TO="$2"
+        shift 2
+        ;;
+    --)
+        shift
+        break
+        ;;
+    *) break ;;
+    esac
 done
 
 if [ $# -eq 0 ]; then
-	echo "Usage: packaging ppa-build [--no-testing] [--no-clean] [--with-mp-to <remote>/<branch>] <ppa>"
-	echo "  --no-testing                   Skip triggering tests"
-	echo "  --no-clean                     Don't clean the build tree"
-	echo "  --with-mp-to <remote>/<branch> Create merge proposal to target (e.g., origin/ubuntu/devel)"
-	echo "<ppa> in this format <owner>/<ppa_name>"
-	exit 1
+    echo "Usage: packaging ppa-build [--no-testing] [--no-clean] [--with-mp-to <remote>/<branch>] <ppa>"
+    echo "  --no-testing                   Skip triggering tests"
+    echo "  --no-clean                     Don't clean the build tree"
+    echo "  --with-mp-to <remote>/<branch> Create merge proposal to target (e.g., origin/ubuntu/devel)"
+    echo "<ppa> in this format <owner>/<ppa_name>"
+    exit 1
 fi
 
 PPA_OWNER="${1%/*}"
@@ -58,27 +58,27 @@ PPA_LINK="https://launchpad.net/~${PPA_OWNER}/+archive/ubuntu/${PPA_NAME}"
 BASE_DESC="PPA: ${PPA_LINK}"
 [ "$TESTING" = true ] && BASE_DESC="${BASE_DESC}"$'\nAutopkgtest: https://autopkgtest.ubuntu.com/user/'"${PPA_OWNER}"'/ppa/'"${PPA_NAME}"
 if [ -n "$LP_BUGS" ]; then
-	BUG_LINES=""
-	for bug in $LP_BUGS; do
-		BUG_LINES="${BUG_LINES} LP: #${bug}"
-	done
-	BASE_DESC="${BASE_DESC}"$'\nBugs:'"${BUG_LINES}"
+    BUG_LINES=""
+    for bug in $LP_BUGS; do
+        BUG_LINES="${BUG_LINES} LP: #${bug}"
+    done
+    BASE_DESC="${BASE_DESC}"$'\nBugs:'"${BUG_LINES}"
 fi
 
 # Create merge proposal first (if requested) to get the link
 MP_LINK=""
 if [ -n "$WITH_MP_TO" ]; then
-	MP_TARGET_REMOTE="${WITH_MP_TO%%/*}"
-	MP_TARGET_BRANCH="${WITH_MP_TO#*/}"
-	MP_LINK=$(lp-tools propose-merge --wip --source-remote "${PPA_OWNER}" --target-remote "$MP_TARGET_REMOTE" --target "$MP_TARGET_BRANCH" \
-		${BASE_DESC:+-d "$BASE_DESC"})
-	echo "Created merge proposal: $MP_LINK"
+    MP_TARGET_REMOTE="${WITH_MP_TO%%/*}"
+    MP_TARGET_BRANCH="${WITH_MP_TO#*/}"
+    MP_LINK=$(lp-tools propose-merge --wip --source-remote "${PPA_OWNER}" --target-remote "$MP_TARGET_REMOTE" --target "$MP_TARGET_BRANCH" \
+        ${BASE_DESC:+-d "$BASE_DESC"})
+    echo "Created merge proposal: $MP_LINK"
 fi
 
 # Build final PPA description (base + MP link if available)
 PPA_DESC="$BASE_DESC"
 if [ -n "$MP_LINK" ]; then
-	PPA_DESC="${PPA_DESC:+${PPA_DESC}$'\n'}MP: ${MP_LINK}"
+    PPA_DESC="${PPA_DESC:+${PPA_DESC}$'\n'}MP: ${MP_LINK}"
 fi
 
 ALL_ARCHES="amd64,amd64v3,arm64,armhf,i386,powerpc,ppc64el,s390x,riscv64"
@@ -87,7 +87,7 @@ ppa create "$PPA_NAME" --owner-name "$PPA_OWNER" --arches $ALL_ARCHES --pocket p
 
 packaging dch-auto
 uscan -v --download-current-version || true
-debuild --no-conf --no-lintian -S -d -sa -I.jj -ktalha.can.havadar@canonical.com --source-option='--extend-diff-ignore=(^|/)\.jj/' $NO_CLEAN
+debuild --no-conf --no-lintian -S -d -sa -I.jj -khavadartalha@gmail.com --source-option='--extend-diff-ignore=(^|/)\.jj/' $NO_CLEAN
 SOURCE_NAME=$(dpkg-parsechangelog -SSource)
 SOURCE_VERSION=$(dpkg-parsechangelog -SVersion)
 SOURCE_CHANGES_FILE="${SOURCE_NAME}_${SOURCE_VERSION#*:}_source.changes"
@@ -95,6 +95,6 @@ cd -
 dput -f "ppa:$PPA_OWNER/$PPA_NAME" "../${SOURCE_CHANGES_FILE}"
 
 if [ "$TESTING" = true ]; then
-	# shellcheck disable=SC2027,SC2046,SC2086
-	tq add "packaging trigger-tests -r "$(dpkg-parsechangelog -SDistribution)" "${SOURCE_NAME}" "$PPA_OWNER/$PPA_NAME""
+    # shellcheck disable=SC2027,SC2046,SC2086
+    tq add "packaging trigger-tests -r "$(dpkg-parsechangelog -SDistribution)" "${SOURCE_NAME}" "$PPA_OWNER/$PPA_NAME""
 fi
