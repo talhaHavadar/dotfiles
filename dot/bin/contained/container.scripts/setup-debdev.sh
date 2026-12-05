@@ -9,6 +9,19 @@
 #                    (Containerfile.ubuntu uses this for ubuntu-keyring)
 set -eu
 
+# The slim/minimal base images exclude man pages and docs. Keep the ones the
+# debian-packager review tools read: dpkg reads dpkg.cfg.d in name order and
+# the last matching rule wins, so this file must sort after the base image's
+# "docker" (Debian) or "excludes" (Ubuntu) file and exist before any install.
+cat >/etc/dpkg/dpkg.cfg.d/zz-packaging-docs <<'EOF'
+path-include /usr/share/man/man1/dh*
+path-include /usr/share/man/man1/dpkg-*
+path-include /usr/share/man/man5/deb*
+path-include /usr/share/man/man7/debhelper*
+path-include /usr/share/doc/debian-policy/*
+path-include /usr/share/doc/autopkgtest/*
+EOF
+
 apt-get update
 # shellcheck disable=SC2086  # intentional word-split of EXTRA_PACKAGES
 apt-get install -y --no-install-recommends \
@@ -45,6 +58,7 @@ apt-get install -y --no-install-recommends \
 	vim \
 	debian-policy \
 	dfsg-author-check \
+	groff-base \
 	${EXTRA_PACKAGES:-}
 rm -rf /var/lib/apt/lists/*
 
