@@ -66,6 +66,7 @@ in
           ++ lib.optionals (isDarwin) [
         ]
           ++ lib.optionals (isLinuxNonNixOS) [
+          wl-clipboard
         ];
 
     }
