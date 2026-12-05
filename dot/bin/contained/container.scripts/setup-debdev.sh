@@ -44,6 +44,7 @@ apt-get install -y --no-install-recommends \
 	dh-fortran \
 	vim \
 	debian-policy \
+	dfsg-author-check \
 	${EXTRA_PACKAGES:-}
 rm -rf /var/lib/apt/lists/*
 
