@@ -1,0 +1,6 @@
+# One creation rule per user. Each user lists only their own recipient, so
+# nobody needs anyone else's key. The recipient is the age1yubikey1... line
+# printed by `age-plugin-yubikey --list`.
+creation_rules:
+  - path_regex: ^secrets/talha\.yaml$
+    age: age1yubikey1q09w9whglc06mlr9gwt6qprxu8mc0q4vdhlm9wxgmk7mz3xl539l7hm60eq

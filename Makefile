@@ -6,6 +6,7 @@
 #   make check        Verify what's installed
 #   make nvim-export  Create an offline nvim bundle
 #   make river        Install river compositor (Ubuntu only)
+#   make update-secrets  Edit your sops secrets and apply them
 #
 # Targets are designed to be idempotent - safe to run multiple times.
 
@@ -74,6 +75,9 @@ help:
 	@echo "Symlinks (home-manager aware):"
 	@echo "  make symlinks     All config symlinks"
 	@echo "  make symlinks-X   Specific: nvim, river, shell, packaging, git, jj, ghostty, systemd, contained"
+	@echo ""
+	@echo "Secrets (sops + age-plugin-yubikey, per user):"
+	@echo "  make update-secrets  Edit secrets/<user>.yaml, then apply to ~/.claude.json"
 	@echo ""
 	@echo "Utilities:"
 	@echo "  make clean        Clean build artifacts"
@@ -328,6 +332,38 @@ else
 	@echo "ERROR: Nix not installed. Run 'make nix-install' first."
 	@false
 endif
+
+# ============================================================
+# SECRETS (sops + age-plugin-yubikey)
+# ============================================================
+# Each user has secrets/<user>.yaml, encrypted to the recipient listed for
+# that user in .sops.yaml. Override the user or identity file when needed:
+#   make update-secrets SECRETS_USER=other AGE_IDENTITY=/path/to/identity.txt
+SECRETS_USER ?= $(USER)
+SECRETS_FILE := $(DOTFILES_DIR)/secrets/$(SECRETS_USER).yaml
+AGE_IDENTITY ?= $(HOME)/.config/sops/age/yubikey-identity.txt
+SOPS_ENV := SOPS_AGE_KEY_FILE=$(AGE_IDENTITY) nix shell nixpkgs\#sops nixpkgs\#age-plugin-yubikey -c
+
+.PHONY: update-secrets
+update-secrets: _secrets-check
+	@echo "Editing $(SECRETS_FILE) (PIN and touch needed to open it)..."
+	cd $(DOTFILES_DIR) && $(SOPS_ENV) sops secrets/$(SECRETS_USER).yaml
+	$(SOPS_ENV) $(DOT_DIR)/claude/mcp/sync-context7.sh $(SECRETS_FILE)
+
+.PHONY: _secrets-check
+_secrets-check:
+ifndef HAS_NIX
+	@echo "ERROR: nix is required. Run 'make nix-install' first."
+	@false
+endif
+	@[ -f "$(AGE_IDENTITY)" ] || { \
+		echo "ERROR: age identity $(AGE_IDENTITY) not found."; \
+		echo "Create it with: age-plugin-yubikey --identity > $(AGE_IDENTITY)"; \
+		exit 1; }
+	@grep -q 'secrets/$(SECRETS_USER)' $(DOTFILES_DIR)/.sops.yaml || { \
+		echo "ERROR: no creation rule for '$(SECRETS_USER)' in .sops.yaml."; \
+		echo "Add one with your age recipient, or pass SECRETS_USER=<name>."; \
+		exit 1; }
 
 # ============================================================
 # SYMLINK TARGETS (home-manager aware)

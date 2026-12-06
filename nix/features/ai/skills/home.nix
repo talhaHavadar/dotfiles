@@ -7,6 +7,8 @@ let
   skills_config = config.host.features.ai.skills;
   devtools_config = config.host.features.devtools;
   neovim_config = config.host.features.apps.neovim;
+  context7_config = skills_config.context7;
+  context7Sync = "${config.home.homeDirectory}/.config/dotfiles/dot/claude/mcp/sync-context7.sh";
   packaging_enabled = config.host.features.debian-packaging.enable;
   settingsFile = "${config.home.homeDirectory}/.claude/settings.json";
   jq = "${pkgs.jq}/bin/jq";
@@ -77,6 +79,18 @@ in
         lib.nameValuePair ".claude/agents/${name}.md" {
           source = mkOutOfStoreSymlink "${agentsDir}/${name}.md";
         });
+
+    home.activation.claudeContext7Mcp = lib.mkIf context7_config.enable (
+      lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        (
+        export PATH="${lib.makeBinPath [ pkgs.sops pkgs.age pkgs.age-plugin-yubikey pkgs.jq pkgs.coreutils ]}:$PATH"
+        ${lib.optionalString (context7_config.ageIdentityFile != null)
+          "export SOPS_AGE_KEY_FILE=${lib.escapeShellArg context7_config.ageIdentityFile}"}
+        $DRY_RUN_CMD ${context7Sync} ${lib.optionalString (context7_config.secretsFile != null)
+          (lib.escapeShellArg context7_config.secretsFile)}
+        )
+      ''
+    );
 
     home.activation.claudeDebianPackagerPlugin = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       settings=${lib.escapeShellArg settingsFile}

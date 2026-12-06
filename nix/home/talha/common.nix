@@ -12,6 +12,11 @@
     host.features.aerospace.enable = false;
     host.features.bash-integration.enable = true;
     host.features.ai.skills.enable = true;
+    host.features.ai.skills.context7 = {
+      enable = true;
+      secretsFile = "${config.home.homeDirectory}/.config/dotfiles/secrets/talha.yaml";
+      ageIdentityFile = "${config.home.homeDirectory}/.config/sops/age/yubikey-identity.txt";
+    };
 
     host.features.apps.ghostty.enable = true;
     host.features.apps.neovim.enable = true;
