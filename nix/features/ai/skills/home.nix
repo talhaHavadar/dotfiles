@@ -41,11 +41,13 @@ let
     "unslop"
     "no-comments"
     "functional-testing"
+    "delegate-in-loop"
   ];
   rulesDir = "${config.home.homeDirectory}/.config/dotfiles/dot/claude/rules";
   rules = [
     "context7"
     "testing"
+    "haiku-scans"
   ];
   agentsDir = "${config.home.homeDirectory}/.config/dotfiles/dot/claude/agents";
   agents = [
