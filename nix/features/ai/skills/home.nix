@@ -48,6 +48,7 @@ let
     "context7"
     "testing"
     "haiku-scans"
+    "communication"
   ];
   agentsDir = "${config.home.homeDirectory}/.config/dotfiles/dot/claude/agents";
   agents = [
