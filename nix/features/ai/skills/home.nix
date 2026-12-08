@@ -49,6 +49,7 @@ let
     "testing"
     "haiku-scans"
     "communication"
+    "unslop"
   ];
   agentsDir = "${config.home.homeDirectory}/.config/dotfiles/dot/claude/agents";
   agents = [
