@@ -47,10 +47,6 @@
       url = "github:nix-community/nix-snapd";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nixvim = {
-      url = "github:nix-community/nixvim";
-      # inputs.nixpkgs.follows = "nixpkgs";
-    };
     system-manager = {
       url = "github:numtide/system-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -74,7 +70,6 @@
     , nixpkgs
     , home-manager
     , darwin
-    , nixvim
     , # mac-app-util,
       nixos-hardware
     , system-manager
