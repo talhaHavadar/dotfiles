@@ -9,5 +9,6 @@ in
 [
   (final: prev: {
     ppa-dev-tools = final.callPackage ../pkgs/ppa-dev-tools.nix { };
+    kicad = final.callPackage ../pkgs/kicad.nix { inherit (prev) kicad; };
   })
 ]

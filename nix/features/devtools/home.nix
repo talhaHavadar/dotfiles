@@ -5,7 +5,10 @@
 , ...
 }:
 let
+  system = pkgs.stdenv.hostPlatform.system;
   isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
+  isLinux = builtins.match ".*-linux" system != null;
+  isNixOS = isLinux && builtins.pathExists /etc/NIXOS;
   devtools_config = config.host.features.devtools;
 in
 {
@@ -33,7 +36,9 @@ in
       ]
       ++ lib.optionals (!isDarwin) [
         rpi-imager
-        kicad
+      ]
+      ++ lib.optionals (isLinux) [
+        (kicad.override { pythonOnPath = !isNixOS; })
       ]
       ++ lib.optionals (devtools_config.ai.enable) [
         codex
