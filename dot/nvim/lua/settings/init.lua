@@ -90,6 +90,7 @@ local setup_treesitter = function()
         "zig",
         "nix",
         "templ",
+        "glsl",
     }
 
     local config = require("nvim-treesitter.config")
