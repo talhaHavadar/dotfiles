@@ -11,5 +11,6 @@
     ./kitty
     ./zed-editor
     ./handy
+    ./hammerspoon
   ];
 }

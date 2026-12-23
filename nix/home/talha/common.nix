@@ -23,5 +23,6 @@
     host.features.apps.zen-browser.enable = false;
     host.features.apps.zed-editor.enable = false;
     host.features.apps.handy.enable = true;
+    host.features.apps.hammerspoon.enable = true;
   };
 }
