@@ -20,10 +20,10 @@ in
         "openssh"
         "mint"
         "libmagic"
+        "container"
       ];
 
       casks = [
-        "container"
         "raspberry-pi-imager"
         "nordic-nrf-command-line-tools"
         "poedit"
